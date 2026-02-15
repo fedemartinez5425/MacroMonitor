@@ -6,6 +6,10 @@ import plotly.graph_objects as go
 import plotly.express as px
 from google.oauth2.service_account import Credentials
 import gspread
+import urllib3
+
+# Deshabilitar warnings SSL (solo para desarrollo local)
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 # Configuración de página
 st.set_page_config(
@@ -78,7 +82,7 @@ def fetch_bcra_variable(id_variable, dias=365):
             'hasta': fecha_hasta
         }
         
-        response = requests.get(url, params=params, timeout=15)
+        response = requests.get(url, params=params, timeout=15, verify=False)
         
         if response.status_code == 200:
             data = response.json()
@@ -108,7 +112,7 @@ def fetch_tipo_cambio(cod_moneda='USD', dias=365):
             'fechaHasta': fecha_hasta
         }
         
-        response = requests.get(url, params=params, timeout=15)
+        response = requests.get(url, params=params, timeout=15, verify=False)
         
         if response.status_code == 200:
             data = response.json()
