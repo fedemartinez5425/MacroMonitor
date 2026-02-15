@@ -1,0 +1,6 @@
+streamlit
+pandas
+requests
+plotly
+gspread
+google-auth
